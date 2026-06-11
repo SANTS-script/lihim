@@ -75,7 +75,7 @@
             text-align: center;
             max-width: 500px;
             width: 85%;
-            padding: 3rem 2rem;
+            padding: 2.5rem 2rem;
             background: rgba(255, 255, 255, 0.02);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -87,23 +87,31 @@
         h1 {
             font-family: 'Comfortaa', cursive;
             color: #f1f5f9;
-            font-size: 2rem;
-            margin: 0 0 10px 0;
+            font-size: 1.8rem;
+            margin: 0 0 8px 0;
             font-weight: 300;
         }
 
         .desc {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: #94a3b8;
-            margin: 0 0 2.5rem 0;
+            margin: 0 0 1.5rem 0;
+        }
+
+        .progress-indicator {
+            font-size: 0.8rem;
+            color: #eab308;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            font-weight: 500;
         }
 
         .trigger-btn {
             background: #e2e8f0;
             color: #0f172a;
             border: none;
-            padding: 16px 32px;
-            font-size: 1rem;
+            padding: 14px 28px;
+            font-size: 0.95rem;
             font-weight: 500;
             border-radius: 50px;
             cursor: pointer;
@@ -118,8 +126,8 @@
         }
 
         .reveal-section {
-            margin-top: 2.5rem;
-            min-height: 200px;
+            margin-top: 2rem;
+            min-height: 210px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -137,26 +145,26 @@
         .poem-text {
             font-family: 'Playfair Display', serif;
             font-style: italic;
-            font-size: 1.25rem;
-            line-height: 1.8;
+            font-size: 1.15rem;
+            line-height: 1.7;
             color: #fed7aa;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             white-space: pre-line;
         }
 
         .whatif-text {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: #cbd5e1;
             letter-spacing: 0.5px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 15px;
+            padding-top: 12px;
             width: 100%;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .music-bar {
             background: rgba(0, 0, 0, 0.3);
-            padding: 10px 18px;
+            padding: 8px 16px;
             border-radius: 30px;
             display: inline-flex;
             align-items: center;
@@ -166,7 +174,7 @@
         }
 
         .music-info {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: #93c5fd;
             text-align: left;
             overflow: hidden;
@@ -175,9 +183,9 @@
         }
 
         .ambient-controls {
-            margin-top: 2.5rem;
+            margin-top: 2rem;
             opacity: 0.4;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             transition: opacity 0.3s;
         }
         .ambient-controls:hover { opacity: 0.8; }
@@ -194,8 +202,10 @@
     <div class="main-card">
         <h1>An Unsent Note</h1>
         <p class="desc">A quiet space for thoughts left behind.</p>
+        
+        <div class="progress-indicator" id="progressText">Chapter I</div>
 
-        <button class="trigger-btn" onclick="readSecret()">Read a secret</button>
+        <button class="trigger-btn" id="actionBtn" onclick="readNextSecret()">Read a secret</button>
 
         <div class="reveal-section" id="revealSection">
             <div class="poem-text" id="poemDisplay"></div>
@@ -216,45 +226,29 @@
 
     <script>
         const database = [
-            {
-                poem: "I still look for you\nin the crowds of every street,\nholding onto old habits\nof a heart that refuses defeat.",
-                whatif: "What if we were only meant to be a beautiful crossroad, not a destination?",
-                song: "Tahanan - Adie",
-                url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm1.mp3"
-            },
-            {
-                poem: "You gave me pages of memories\nthen suddenly closed the book.\nNow I spend nights rewriting\nthe endings that you took.",
-                whatif: "What if the love didn't fade, but we just got tired of fighting the silence?",
-                song: "Pasilyo - SunKissed Lola",
-                url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm2.mp3"
-            },
-            {
-                poem: "I pass by our favorite coffee shop\nand look at our empty chairs.\nIt's crazy how a place so loud\nnow only stands and stares.",
-                whatif: "What if our timing was just a few steps off from being perfect?",
-                song: "14 - Silent Sanctuary",
-                url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm3.mp3"
-            },
-            {
-                poem: "You moved on so gracefully,\nlike I was just a passing phase.\nWhile I'm still trapped inside\nthe smoke of our old days.",
-                whatif: "What if my name is just another word you completely forgot how to say?",
-                song: "Kathang Isip - Ben&Ben",
-                url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm4.mp3"
-            },
-            {
-                poem: "I keep your favorite song on loop\njust to feel you close again.\nBut the melody only highlights\nthe point where we became an 'end'.",
-                whatif: "What if replacing me was easier for you than acknowledging what we had?",
-                song: "Multo - Janine Berdin",
-                url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm5.mp3"
-            },
-            {
-                poem: "We used to dream of futures\nbuilt on stars and common ground.\nNow I'm looking at the sky alone\nwith no one else around.",
-                whatif: "What if we both know we belong together, but pride won't let us make a sound?",
-                song: "Huling Sandali - I Belong to the Zoo",
-                url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm6.mp3"
-            }
+            { chapter: "Chapter I", poem: "We started with simple midnight texts,\nlaughing at things that didn't matter.\nI didn't know back then\nhow easily my world would shatter.", whatif: "What if 'hello' was our most beautiful mistake?", song: "Tahanan - Adie", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm1.mp3" },
+            { chapter: "Chapter II", poem: "Your name became a permanent habit,\nmy eyes looked for you in every space.\nI fell so deep into your comfort,\nforgetting this was a temporary place.", whatif: "What if I fell too early, and you were just drifting along?", song: "Pasilyo - SunKissed Lola", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm2.mp3" },
+            { chapter: "Chapter III", poem: "The replies grew short, the silence grew cold,\nI watched you slip right through my hands.\nTrying to save a love gone quiet\nlike writing words on sinking sands.", whatif: "What if I asked you what went wrong instead of acting fine?", song: "14 - Silent Sanctuary", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm3.mp3" },
+            { chapter: "Chapter IV", poem: "I still have paragraphs hidden away,\nsaved in the drafts of my phone.\nIt hurts to think we share a history\nbut carry the weight of it alone.", whatif: "What if you still think about me when you hear our song?", song: "Kathang Isip - Ben&Ben", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm4.mp3" },
+            { chapter: "Chapter V", poem: "You walked away without an explanation,\nleft me picking up pieces of 'why'.\nNow you're just a painful memory\nmasquerading as a stranger passing by.", whatif: "What if leaving me was the easiest decision you ever made?", song: "Multo - Janine Berdin", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm5.mp3" },
+            { chapter: "Chapter VI", poem: "I am finally learning to breathe again,\nletting go of the ghost I used to chase.\nOur story is over, the ink has dried,\nand no one else will fill your space.", whatif: "What if we were meant to happen, just not meant to last?", song: "Huling Sandali - I Belong to the Zoo", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm6.mp3" },
+            { chapter: "Chapter VII", poem: "I see you posting things online,\nsmiling like pain was never real.\nI wonder if you ever look back\nat the heavy cards you made me deal.", whatif: "What if you only loved the way I loved you?", song: "Tahanan - Adie", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm7.mp3" },
+            { chapter: "Chapter VIII", poem: "I still check if you are active,\na stupid reflex I can't undo.\nStaring at a green dot lighting up\nknowing it doesn't shine for me anymore.", whatif: "What if I block you? Will you even notice I'm completely gone?", song: "Backburner - NIKI", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm8.mp3" },
+            { chapter: "Chapter IX", poem: "We built an empire on a promise,\nmade of late nights and whispered hopes.\nNow I'm just standing at the edge,\nholding onto broken ropes.", whatif: "What if we tried too hard to fix something that was broken from the start?", song: "Lifetime - Ben&Ben", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm9.mp3" },
+            { chapter: "Chapter X", poem: "Some nights the nostalgia creeps in,\nheavy and cold like December rain.\nI find myself missing the warmth of a person\nwho caused me an ocean of pain.", whatif: "What if time doesn't heal everything, but just teaches us to hide it?", song: "Paalam Leonora - Sugarcane", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm10.mp3" },
+            { chapter: "Chapter XI", poem: "I saw someone who looked like you,\nmy heartbeat stopped inside my chest.\nIt's terrifying how a ghost from the past\ncan easily destroy my fragile rest.", whatif: "What if our paths cross again when we are completely different people?", song: "Make It With You - Ben&Ben", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm11.mp3" },
+            { chapter: "Chapter XII", poem: "I stopped talking about you to my friends,\nthey got tired of hearing your name.\nSo I keep you locked inside my head,\nplaying a quiet, solitary game.", whatif: "What if keeping it to myself is making the wound deeper?", song: "Ikaw Ang Aking Mahal - VST & Co.", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm12.mp3" },
+            { chapter: "Chapter XIII", poem: "You treated our ending like an exit sign,\nstepping out without looking behind.\nI stayed inside the theater rooms\nreplaying lines I could no longer find.", whatif: "What if you found your peace by leaving me in pieces?", song: "Ikaw At Ako - Moira Dela Torre", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm13.mp3" },
+            { chapter: "Chapter XIV", poem: "I burned the bridges that led back to you,\nbut the smoke still fills up my lungs.\nIt's hard to forget the melodies\nwe once sang with matching tongues.", whatif: "What if the memories are the only parts of us that will never die?", song: "Maging Sino Ka Man - Rey Valera", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm14.mp3" },
+            { chapter: "Chapter XV", poem: "You are the unread book on my shelf,\nthe chapter I'm too scared to scan.\nI wanted to be your final page,\nbut I was just where you began.", whatif: "What if you were just the introduction to my real story?", song: "Panalangin - Apo Hiking Society", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm15.mp3" },
+            { chapter: "Chapter XVI", poem: "I don't hate you for leaving me,\nI hate myself for wishing you'd stay.\nFor keeping the porch light burning low\nwhen you are leagues and oceans away.", whatif: "What if I am formatting my life around a shadow?", song: "Can't Take My Eyes Off Of You", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm16.mp3" },
+            { chapter: "Chapter XVII", poem: "The world keeps turning without our spark,\npeople fall in love every single day.\nIt's strange how something so life-changing to us\nwas just another Tuesday fading to gray.", whatif: "What if we weren't special? What if we were just lonely?", song: "Lips Of An Angel - Hinder", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm17.mp3" },
+            { chapter: "Chapter XVIII", poem: "I found an old photograph of us,\nhidden deep in a digital drawer.\nWe looked so sure of everything,\nunknowing of the coming war.", whatif: "What if we could go back to that exact second and freeze the clock?", song: "Heaven - Bryan Adams", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm18.mp3" },
+            { chapter: "Chapter XIX", poem: "I am slowly erasing your features,\nthe exact shade of your eyes is fading away.\nIt's a tragic kind of freedom,\nforgetting you more and more every day.", whatif: "What if forgetting you feels worse than the actual heartbreak?", song: "I'll Be - Edwin McCain", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm19.mp3" },
+            { chapter: "Chapter XX", poem: "Here is the final note I will write,\nthe absolute end of our design.\nI am giving you back your anonymity,\nand taking back what is mine.", whatif: "What if this is finally the peace I've been searching for?", song: "Old Love - Yuji & Putri Dahlia", url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm20.mp3" }
         ];
 
-        let lastIndex = -1;
+        let currentStep = 0;
 
         function openHeart() {
             const gatekeeper = document.getElementById('gatekeeper');
@@ -269,33 +263,43 @@
             }
         }
 
-        function readSecret() {
+        function readNextSecret() {
             const section = document.getElementById('revealSection');
             const poemDisplay = document.getElementById('poemDisplay');
             const whatifDisplay = document.getElementById('whatifDisplay');
             const musicTitle = document.getElementById('musicTitle');
             const audio = document.getElementById('secretAudio');
+            const progressText = document.getElementById('progressText');
+            const actionBtn = document.getElementById('actionBtn');
+
+            if (currentStep >= database.length) {
+                currentStep = 0;
+                actionBtn.innerText = "Read a secret";
+            }
 
             section.classList.remove('active');
 
             setTimeout(() => {
-                let randomIndex;
-                do {
-                    randomIndex = Math.floor(Math.random() * database.length);
-                } while (randomIndex === lastIndex);
-                lastIndex = randomIndex;
+                const currentData = database[currentStep];
 
-                const selected = database[randomIndex];
-
-                poemDisplay.innerText = selected.poem;
-                whatifDisplay.innerText = `💡 ${selected.whatif}`;
-                musicTitle.innerText = selected.song;
+                progressText.innerText = currentData.chapter;
+                poemDisplay.innerText = currentData.poem;
+                whatifDisplay.innerText = `💡 ${currentData.whatif}`;
+                musicTitle.innerText = currentData.song;
                 
-                audio.src = selected.url;
+                audio.src = currentData.url;
                 audio.load();
                 
                 section.classList.add('active');
-                audio.play().catch(e => console.log("Autoplay dynamic click context", e));
+                audio.play().catch(e => console.log("Engine updated", e));
+
+                currentStep++;
+
+                if (currentStep >= database.length) {
+                    actionBtn.innerText = "Close the book (Restart Journey)";
+                } else {
+                    actionBtn.innerText = "Read next secret";
+                }
 
             }, 400);
         }
