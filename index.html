@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lihim // Secrets</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght=300;500&family=Playfair+Display:ital,wght=0,400;0,600;1,400&family=Quicksand:wght=400;500&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #12131a, #1a1c29);
+            color: #f1f5f9;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #gatekeeper {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #0d0e15;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease;
+        }
+
+        .enter-btn {
+            background: transparent;
+            border: 1px solid #eab308;
+            color: #eab308;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-family: 'Comfortaa', cursive;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s;
+            letter-spacing: 2px;
+        }
+
+        .enter-btn:hover {
+            background: #eab308;
+            color: #0d0e15;
+            box-shadow: 0 0 15px rgba(234, 179, 8, 0.3);
+        }
+
+        .rain-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 25px 40px;
+            animation: softRain 1.2s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes softRain {
+            0% { background-position: 0px 0px; }
+            100% { background-position: 25px 400px; }
+        }
+
+        .main-card {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 500px;
+            width: 85%;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        h1 {
+            font-family: 'Comfortaa', cursive;
+            color: #f1f5f9;
+            font-size: 2rem;
+            margin: 0 0 10px 0;
+            font-weight: 300;
+        }
+
+        .desc {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin: 0 0 2.5rem 0;
+        }
+
+        .trigger-btn {
+            background: #e2e8f0;
+            color: #0f172a;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .trigger-btn:hover {
+            transform: translateY(-2px);
+            background: #fff;
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .reveal-section {
+            margin-top: 2.5rem;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .poem-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #fed7aa;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+
+        .whatif-text {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            letter-spacing: 0.5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .music-bar {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 18px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 260px;
+            width: 100%;
+        }
+
+        .music-info {
+            font-size: 0.8rem;
+            color: #93c5fd;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .ambient-controls {
+            margin-top: 2.5rem;
+            opacity: 0.4;
+            font-size: 0.75rem;
+            transition: opacity 0.3s;
+        }
+        .ambient-controls:hover { opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <div id="gatekeeper">
+        <button class="enter-btn" onclick="openHeart()">Open Letter</button>
+    </div>
+
+    <div class="rain-overlay"></div>
+
+    <div class="main-card">
+        <h1>An Unsent Note</h1>
+        <p class="desc">A quiet space for thoughts left behind.</p>
+
+        <button class="trigger-btn" onclick="readSecret()">Read a secret</button>
+
+        <div class="reveal-section" id="revealSection">
+            <div class="poem-text" id="poemDisplay"></div>
+            <div class="whatif-text" id="whatifDisplay"></div>
+            
+            <div class="music-bar">
+                <span style="font-size: 1rem;">🎵</span>
+                <div class="music-info" id="musicTitle">Loading track...</div>
+                <audio id="secretAudio" controls style="height: 24px; width: 120px;"></audio>
+            </div>
+        </div>
+
+        <div class="ambient-controls">
+            <p style="margin-bottom: 5px; letter-spacing: 1px;">BACKGROUND RAIN</p>
+            <audio id="ambientRain" src="https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/rain.mp3" controls loop style="height: 25px; width: 170px;"></audio>
+        </div>
+    </div>
+
+    <script>
+        const database = [
+            {
+                poem: "I still look for you\nin the crowds of every street,\nholding onto old habits\nof a heart that refuses defeat.",
+                whatif: "What if we were only meant to be a beautiful crossroad, not a destination?",
+                song: "Tahanan - Adie",
+                url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm1.mp3"
+            },
+            {
+                poem: "You gave me pages of memories\nthen suddenly closed the book.\nNow I spend nights rewriting\nthe endings that you took.",
+                whatif: "What if the love didn't fade, but we just got tired of fighting the silence?",
+                song: "Pasilyo - SunKissed Lola",
+                url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm2.mp3"
+            },
+            {
+                poem: "I pass by our favorite coffee shop\nand look at our empty chairs.\nIt's crazy how a place so loud\nnow only stands and stares.",
+                whatif: "What if our timing was just a few steps off from being perfect?",
+                song: "14 - Silent Sanctuary",
+                url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm3.mp3"
+            },
+            {
+                poem: "You moved on so gracefully,\nlike I was just a passing phase.\nWhile I'm still trapped inside\nthe smoke of our old days.",
+                whatif: "What if my name is just another word you completely forgot how to say?",
+                song: "Kathang Isip - Ben&Ben",
+                url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm4.mp3"
+            },
+            {
+                poem: "I keep your favorite song on loop\njust to feel you close again.\nBut the melody only highlights\nthe point where we became an 'end'.",
+                whatif: "What if replacing me was easier for you than acknowledging what we had?",
+                song: "Multo - Janine Berdin",
+                url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm5.mp3"
+            },
+            {
+                poem: "We used to dream of futures\nbuilt on stars and common ground.\nNow I'm looking at the sky alone\nwith no one else around.",
+                whatif: "What if we both know we belong together, but pride won't let us make a sound?",
+                song: "Huling Sandali - I Belong to the Zoo",
+                url: "https://cdn.jsdelivr.net/gh/SANTS-script/cozy-dice@main/music/opm6.mp3"
+            }
+        ];
+
+        let lastIndex = -1;
+
+        function openHeart() {
+            const gatekeeper = document.getElementById('gatekeeper');
+            const ambientRain = document.getElementById('ambientRain');
+            if (ambientRain) {
+                ambientRain.play().then(() => {
+                    gatekeeper.style.opacity = '0';
+                    setTimeout(() => gatekeeper.style.display = 'none', 800);
+                }).catch(() => {
+                    gatekeeper.style.display = 'none';
+                });
+            }
+        }
+
+        function readSecret() {
+            const section = document.getElementById('revealSection');
+            const poemDisplay = document.getElementById('poemDisplay');
+            const whatifDisplay = document.getElementById('whatifDisplay');
+            const musicTitle = document.getElementById('musicTitle');
+            const audio = document.getElementById('secretAudio');
+
+            section.classList.remove('active');
+
+            setTimeout(() => {
+                let randomIndex;
+                do {
+                    randomIndex = Math.floor(Math.random() * database.length);
+                } while (randomIndex === lastIndex);
+                lastIndex = randomIndex;
+
+                const selected = database[randomIndex];
+
+                poemDisplay.innerText = selected.poem;
+                whatifDisplay.innerText = `💡 ${selected.whatif}`;
+                musicTitle.innerText = selected.song;
+                
+                audio.src = selected.url;
+                audio.load();
+                
+                section.classList.add('active');
+                audio.play().catch(e => console.log("Autoplay dynamic click context", e));
+
+            }, 400);
+        }
+    </script>
+</body>
+</html>
